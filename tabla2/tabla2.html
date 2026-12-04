@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+    <head>
+        <title>Cálculo de Bebidas - Stock</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- Google Fonts: Inter -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+        
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+        <!-- ESTILOS CROMÁTICOS CORPORATIVOS Y REGLAS DE IMPRESIÓN FORZADAS -->
+        <style>
+            :root {
+                --brand-purple: #74517A;
+                --brand-purple-dark: #5C3F61;
+                --brand-pink-bg: #fbe7ec;
+                --brand-text-dark: #2B2330;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: #fdfcff;
+                color: var(--brand-text-dark);
+            }
+
+            .title-brand {
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                font-size: 50px;
+                text-align: center;
+                color: var(--brand-purple);
+            }
+
+            /* Campo de Fecha Compacto */
+            .custom-date-input {
+                border: 2px solid var(--brand-purple) !important;
+                color: var(--brand-text-dark) !important;
+                font-weight: 500;
+                border-radius: 10px;
+                max-width: 220px;
+            }
+
+            .custom-date-input:focus {
+                border-color: var(--brand-purple-dark) !important;
+                box-shadow: 0 0 0 0.25rem rgba(116, 81, 122, 0.25) !important;
+            }
+
+            /* Contenedor de Tabla con Bordes Redondeados Perfectos */
+            .table-container-card {
+                border: 2px solid var(--brand-purple);
+                border-radius: 16px;
+                overflow: hidden;
+                background-color: #ffffff;
+            }
+
+            /* Estilos Internos de la Tabla */
+            .table-brand {
+                margin-bottom: 0 !important;
+            }
+
+            .table-brand th {
+                background-color: var(--brand-pink-bg) !important;
+                color: var(--brand-purple) !important;
+                border-bottom: 2px solid var(--brand-purple) !important;
+                border-right: 1px solid rgba(116, 81, 122, 0.2) !important;
+                vertical-align: middle;
+                font-weight: 600;
+            }
+
+            .table-brand th:last-child {
+                border-right: none !important;
+            }
+
+            .table-brand td {
+                border-right: 1px solid rgba(116, 81, 122, 0.2) !important;
+                vertical-align: middle;
+            }
+
+            .table-brand td:last-child {
+                border-right: none !important;
+            }
+
+            /* Botón de Acción Principal */
+            .btn-brand-primary {
+                background-color: var(--brand-purple);
+                border-color: var(--brand-purple);
+                color: #ffffff;
+                font-weight: 600;
+                border-radius: 10px;
+                transition: all 0.25s ease-in-out;
+            }
+
+            .btn-brand-primary:hover {
+                background-color: var(--brand-purple-dark);
+                border-color: var(--brand-purple-dark);
+                color: #ffffff;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(116, 81, 122, 0.3);
+            }
+
+            /* REGLA FORZADA DE OCULTACIÓN PARA LA IMPRESIÓN */
+            @media print {
+                .no-imprimir, 
+                .no-imprimir *, 
+                button, 
+                .btn, 
+                .d-print-none {
+                    display: none !important;
+                    visibility: hidden !important;
+                    height: 0 !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                }
+                body {
+                    background-color: #ffffff !important;
+                }
+                .table-container-card {
+                    box-shadow: none !important;
+                }
+            }
+        </style>
+
+        <!-- LÓGICA DE CÁLCULO EMBEBIDA -->
+        <script>
+            function calcular() {
+                let nombre;
+                let cantidad = 0;
+                const tragos_botella = 16;
+                let tragos_existentes = 0;
+                let tragos_vendidos = 0;
+                let tragos_actual = 0;
+                const stock = 8;
+                let prevision;
+
+                nombre = prompt("Por favor, ingrese el nombre de la bebida");
+                if (!nombre) return;
+
+                cantidad = parseInt(prompt("Por favor, indique la cantidad de botellas") || "0");
+                tragos_vendidos = parseInt(prompt("Por favor, indique el número de tragos vendidos") || "0");
+
+                tragos_existentes = cantidad * tragos_botella;
+                tragos_actual = tragos_existentes - tragos_vendidos;
+                prevision = tragos_actual - stock;
+
+                document.getElementById('demo1').innerHTML = nombre;
+                document.getElementById('demo2').innerHTML = cantidad;
+                document.getElementById('demo3').innerHTML = tragos_existentes;
+                document.getElementById('demo4').innerHTML = tragos_vendidos;
+                document.getElementById('demo5').innerHTML = tragos_actual;
+                document.getElementById('demo6').innerHTML = prevision;
+
+                if (tragos_actual > stock) {
+                    alert("Su stock es adecuado");
+                } else {
+                    alert("Atención: Debe reponer el stock");
+                }
+            }
+
+            // Asigna automáticamente la fecha del día actual
+            document.addEventListener("DOMContentLoaded", function() {
+                const dateInput = document.getElementById("fechaActual");
+                if (dateInput) {
+                    const today = new Date().toISOString().split('T')[0];
+                    dateInput.value = today;
+                }
+            });
+        </script>
+    </head>
+
+    <body>
+        <main class="py-4">
+
+            <!-- CABECERA -->
+            <div class="container mt-4">
+                <h1 class="title-brand">Cálculo de bebidas</h1>
+                <br>
+                
+                <div class="row align-items-center g-3">
+                    <div class="col-md-6">
+                        <h3 style="color: var(--brand-text-dark); font-weight: 500;" class="fs-4 mb-0">
+                            Nombre de la bebida: <span id="demo1" style="color: var(--brand-purple); font-weight: 700; margin-left: 5px;"></span>
+                        </h3>
+                    </div>
+                    <div class="col-md-6 d-flex justify-content-md-end">
+                        <input
+                            type="date"
+                            class="form-control custom-date-input"
+                            id="fechaActual"
+                            aria-label="Fecha de registro"
+                        />
+                    </div>
+                </div>
+            </div> <!-- FIN CABECERA -->
+            
+
+            <!-- TABLA -->
+            <div class="container my-5">
+                
+                <div class="table-responsive shadow-sm table-container-card">
+                    <table class="table table-brand">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="text-center py-3"><i class="bi bi-wine me-2"></i>Bebida</th>
+                                <th scope="col" class="py-3"><i class="bi bi-boxes me-2"></i>Cantidad</th>
+                                <th scope="col" class="py-3"><i class="bi bi-stack me-2"></i>Tragos existentes</th>
+                                <th scope="col" class="py-3"><i class="bi bi-bag-dash me-2"></i>Tragos vendidos</th>
+                                <th scope="col" class="py-3"><i class="bi bi-cup-hot me-2"></i>Tragos actuales</th>
+                                <th scope="col" class="py-3"><i class="bi bi-shield-check me-2"></i>Stock</th>
+                                <th scope="col" class="py-3"><i class="bi bi-graph-up-arrow me-2"></i>Previsión</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="vertical-align: middle;">
+                                <td class="text-center py-3">
+                                    <img src="img/iconovaso.png" alt="Vaso" width="40px" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                                    <i class="bi bi-cup-straw fs-3" style="display:none; color: var(--brand-purple);"></i>
+                                </td>
+                                <td id="demo2" class="fw-semibold text-center"></td>
+                                <td id="demo3" class="fw-semibold text-center"></td>
+                                <td id="demo4" class="fw-semibold text-center"></td>
+                                <td id="demo5" class="fw-semibold text-center"></td>
+                                <td class="fw-semibold text-center">8 tragos</td>
+                                <td id="demo6" class="fw-semibold text-center"></td>                            
+                            </tr>
+                        </tbody>
+                    </table>
+                </div> <!-- FIN TABLA -->
+
+                <!-- BOTONES (Con clase contenedora .no-imprimir) -->
+                <div class="d-flex justify-content-between align-items-center mt-4 no-imprimir">
+                    <button type="button" class="btn btn-brand-primary px-4 py-2 shadow-sm d-inline-flex align-items-center gap-2" onclick="calcular()">
+                        <i class="bi bi-calculator"></i><span>Calcular</span>
+                    </button>
+
+                    <button type="button" class="btn btn-brand-primary px-3 py-2 shadow-sm d-inline-flex align-items-center" onclick="window.print()" title="Imprimir plantilla">
+                        <i class="bi bi-printer fs-5"></i>
+                    </button>
+                </div>
+
+            </div> <!-- FIN CONTENEDOR -->
+
+        </main>
+
+        <!-- Bootstrap JavaScript Bundle -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>
